@@ -8,7 +8,7 @@ terraform {
       source = "hashicorp/azurerm"
       # AVM current generation targets azurerm 4.x. The estate is on ~> 3.0 today;
       # the provider uplift is part of the module-adoption migration (report §S2).
-      version = "~> 4.0"
+      version = "~> 5.0"
     }
   }
 }
