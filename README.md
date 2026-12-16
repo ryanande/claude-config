@@ -32,20 +32,14 @@ claude-config/
 
 User-invocable skills under [`skills/`](skills/), deployed by symlinking each into `~/.claude/skills/<name>`.
 
+The research-pipeline skills (`survey-author`, the verify chain, `oq-resolver`, `study-*`) are not here: they live in, and are linked from, `research-skills`.
+
 | Skill | What it does |
 |---|---|
 | `execution-audit` | Inventory in-flight work across memory, Jira, GitHub, worktrees |
 | `retro` | End-of-chunk retrospective + inbox disposition |
 | `session-rundown` | Roundup of open Claude Code sessions |
 | `iac-gap-analysis` | Hard, critical gap analysis of a Terraform IaC repo against the PrePass Platform Future-State Guide (Four Planes + Rules of the Road, from `arch-platform`) + the Architecture Guiding Principles (live, arch space) + Azure WAF + CIS — stack-ranked good/bad, a seven-dimension gap matrix, optional live-state drift verification, and a critical-path roadmap. Publishes branded under the arch space Research section (page 420872209). |
-| `survey-author` | Scaffold an external-evidence survey doc (literature review / landscape scan) with source-tier classification and anti-recommendation discipline. **Adopted from [Wyatt Rupp's claude-config](https://github.com/Wyatt-Rupp_prepass/claude-config)** (2026-06-09); refusal-record REUSE restored 2026-07-14 now that `citation-detail-verify` is a real sibling. Pairs with [`research_docs`](https://github.com/Ryan-Anderson_prepass/research_docs) as `--target-repo`. |
-| `citation-detail-verify` | Verify Stage 1 — mechanical citation-integrity gate (URL liveness, title/author/year, quote presence, anchors). Owns the shared WebFetch cache + envelope/verdict/refusal-record locks the rest of the suite reuses. **Adopted from Wyatt Rupp's claude-config** (2026-07-14), verbatim. |
-| `source-recency-probe` | Verify Stage 0 — probes a draft for evidence the author should have cited but missed due to training-cutoff bias (new post-cutoff candidates, absent venues, superseded cites). Runs before `citation-detail-verify`. **Adopted from Wyatt Rupp's claude-config** (2026-07-14), verbatim. |
-| `load-bearing-fullread` | Verify Stage 2 — fetches each cited source's full text and probes for abstract-survived framing drift (relative-vs-absolute, domain-transfer, flow-direction, scope-mismatch). **Adopted from Wyatt Rupp's claude-config** (2026-07-14), verbatim. |
-| `adversarial-frame` | Verify Stage 3 (last) — generates alternative interpretations/weightings/compositions over an already-verified evidence base. **Adopted from Wyatt Rupp's claude-config** (2026-07-14), verbatim. |
-| `survey-refresh` | Refreshes an existing survey's `sources[]` in place (URL-removed/stale probes) via a sidecar report; never mutates the survey body. **Adopted from Wyatt Rupp's claude-config** (2026-07-14), verbatim. |
-| `invocation-discipline-lint` | Mechanically lints a candidate invocation call signature against a spec's declared "Invocation discipline" section (enforce or advisory mode). Fire-time enforcement layer for the whole suite's refusal discipline. **Adopted from Wyatt Rupp's claude-config** (2026-07-14), verbatim. |
-| `oq-resolver` | Orchestrator — composes `survey-author` + the full verify chain to advance one `content/open-questions/` entry toward an RFC-ready disposition, opening a `research_docs` PR for human ratification (never auto-merges). **Adopted from Wyatt Rupp's claude-config** (2026-07-14); repo resolution adapted from `DX_ARCH_META_ROOT` to `dxroot research_docs` (this workspace's sibling-repo resolver) — the only non-verbatim port in the suite. |
 
 ## How it relates to the wider PrePass tooling
 
